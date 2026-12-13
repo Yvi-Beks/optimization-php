@@ -1,95 +1,64 @@
-# Web performances optimization <!-- omit in toc -->
+# Web Performance Optimization — exercice pédagogique
 
-## Table of content <!-- omit in toc -->
+[![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Symfony](https://img.shields.io/badge/Symfony-7-black?logo=symfony)](https://symfony.com/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-- [About this exercice](#about-this-exercice)
-- [Pre requisite](#pre-requisite)
-- [How to install](#how-to-install)
-- [Objectives](#objectives)
-  - [Notation](#notation)
-    - [Analysis document](#analysis-document-10)
-    - [Programming fixes](#programming-fixes-10)
-- [Rendu](#rendu)
+## À propos
 
-## Pre requisite
+Ce dépôt est un **fork pédagogique** d'un exercice consacré à l'analyse et à l'optimisation des performances d'une application web PHP/Symfony.
 
-You need to have these installed on your machine :
+Le projet d'origine est disponible dans le dépôt de son auteur : [deozza/optimisation-performances-web-course-controle-1-EEMI-2025](https://github.com/deozza/optimisation-performances-web-course-controle-1-EEMI-2025).
 
-- docker engine
-- docker compose
-- psql
+Je conserve cette attribution afin de distinguer clairement le travail de départ de mes éventuelles contributions personnelles.
 
-## Objective
+## Objectif de l'exercice
 
-You have been contacted by the maintainer of this application to improve the performances of the page `/carousel`. The maintainer notices that, after a rewrite of the website, there are little to none visitors. It impacts the revenue of its shop.
+Analyser les performances d'une page web, formuler des hypothèses, mesurer les problèmes, proposer des corrections et comparer les résultats avant/après.
 
-Your goal is to analyze the webpage to spot what could lead to its poor performances, how would you fix them, and try to fix them.
+## Environnement technique du projet
 
-The application has been written in PHP with Symfony 7 and is using Tailwindcss. It pulls data from a postgresql database.
+- PHP
+- Symfony 7
+- PostgreSQL
+- Docker / Docker Compose
+- Tailwind CSS
 
-Everything is hosted on a singular VPS, which has 2 CPU cores and 2Go of RAM. The VPS is located in Canada (North America).
+## Démarrage
 
-You only have access to the application source code and the database. You don't have access to the server that host.
-
-### Notation
-
-#### Analysis document /10
-
-- intro
-  - why performance is important
-- hypothesis
-  - what is wrong with the application
-- tests and measurements
-  - what metrics confirm your hypothesis
-  - what tools you will use to measure/test
-- solutions
-  - what immediate programming solutions could fix the application
-- conclusion
-  - new measurements to confirm your solutions
-  - what could be done in the future to improve the performances again
-
-#### Programming fixes /10
-
-The pull request containing the programming solutions you chose to do in your analysis document. 
-
-## Installation
+Prérequis : Docker Engine, Docker Compose et psql.
 
 ```bash
-# Step 1 : download the project
-
-git clone https://github.com/<your-username>/optimization-php
-
+git clone https://github.com/Yvi-Beks/optimization-php.git
 cd optimization-php
-
-# Step 2 : initialize the docker containers
-
 docker compose up -d --build
-
 docker compose exec optimization-php composer install
-
-# Step 3 : initialize the database
-
 docker compose exec optimization-php bin/console d:d:c
-
 psql postgres://postgres:password@localhost/guitareboissieres -f app/var/db.sql
-
-# Step 4 : start the web server
-
 docker compose exec optimization-php php -S 0.0.0.0:8000 -t public/
 ```
 
-Your application should now be live at `http://127.0.0.1:8888/carousel`
+L'application de l'exercice est prévue sur http://127.0.0.1:8888/carousel.
 
-## How to submit
+## Mes contributions
 
-Fork this project by clicking on this button :
+Cette section doit être complétée au fur et à mesure des travaux personnels réellement effectués.
 
-![fork button](assets/fork.png)
+| Contribution | État | Preuve |
+|---|---|---|
+| Analyse initiale des performances | À documenter | Rapport à ajouter |
+| Mesures avant/après | À réaliser | Résultats Lighthouse / profiler |
+| Corrections de performance | À documenter | Commits personnels |
+| Tests de non-régression | À réaliser | Tests automatisés |
 
-Github will clone this repository on your account so you won't modify this template.
+## Méthode d'analyse envisagée
 
-Once the execice is done, you will do a Pull Request from the Github page of your repository
+1. Établir une mesure de référence reproductible.
+2. Identifier les goulots d'étranglement côté navigateur, serveur et base de données.
+3. Prioriser les corrections selon leur impact mesuré.
+4. Comparer les résultats dans les mêmes conditions.
+5. Documenter les compromis et les pistes d'amélioration.
 
-![pull request](assets/PR.png)
+## Transparence
 
-The title of your Pull Request must contain your name, you firstname and you class.
+Ce dépôt ne doit pas être interprété comme un projet entièrement créé de zéro par moi. Les contributions personnelles seront identifiées par les commits, les rapports et la documentation ajoutés ici.
